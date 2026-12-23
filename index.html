@@ -115,41 +115,18 @@ body {
   font-family: 'Playfair Display', serif; font-size: 1.3rem;
   color: var(--green-dark); margin-bottom: 18px; text-align: center;
 }
-.form-group { margin-bottom: 16px; }
-.form-group label {
-  display: block; font-size: 0.95rem; color: var(--gold);
-  margin-bottom: 5px; letter-spacing: 1px;
-}
-.form-group input, .form-group select, .form-group textarea {
-  width: 100%; padding: 12px 14px;
-  border: 1px solid var(--lilac-light); border-radius: 10px;
-  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
-  background: #fff; color: var(--text);
-  transition: border-color .2s;
-}
-.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-  outline: none; border-color: var(--lilac);
-  box-shadow: 0 0 0 3px rgba(195,166,217,0.15);
-}
-.form-group textarea { resize: vertical; min-height: 70px; }
-.submit-btn {
-  width: 100%; padding: 14px;
+.google-form-btn {
+  display: block;
+  width: 100%;
+  padding: 14px;
   background: linear-gradient(135deg, var(--lilac), var(--green-dark));
   color: #fff; border: none; border-radius: 30px;
   font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
   letter-spacing: 2px; cursor: pointer; margin-top: 8px;
+  text-decoration: none; text-align: center;
   transition: transform .2s, box-shadow .2s;
 }
-.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(195,166,217,0.4); }
-.success-msg {
-  display: none; text-align: center; margin-top: 24px;
-  padding: 24px; border-radius: 12px;
-  background: linear-gradient(135deg, var(--lilac-light), var(--cream));
-  border: 1px solid var(--lilac);
-}
-.success-msg.active { display: block; animation: fadeUp 0.5s ease both; }
-.success-msg .icon { font-size: 2.5rem; margin-bottom: 10px; }
-.success-msg p { font-size: 1.1rem; color: var(--green-dark); }
+.google-form-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(195,166,217,0.4); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 .card > * { animation: fadeUp 0.8s ease both; }
 .card > *:nth-child(2){animation-delay:.1s}
@@ -280,39 +257,12 @@ body {
 
   <div class="form-section" id="formSection">
     <div class="form-title">🌿 Confirmación</div>
-    <form name="rsvp" method="POST"
-      action="https://formsubmit.co/maikel3897@gmail.com">
-      <input type="hidden" name="_subject" value="Boda Michael & Valentina – Confirmación">
-      <input type="hidden" name="_next" value="https://VKaiser28.github.io/boda/?sent=1">
-      <input type="hidden" name="form-name" value="rsvp">
-      <p style="display:none"><label>bot-field:<input name="bot-field"></label></p>
-
-      <div class="form-group">
-        <label>Nombre completo</label>
-        <input type="text" name="nombre" placeholder="Tu nombre" required>
-      </div>
-
-      <div class="form-group">
-        <label>¿Asistirás?</label>
-        <select name="asistencia" id="asistenciaSelect" required>
-          <option value="" disabled selected>Selecciona…</option>
-          <option value="sí">Sí, asistiré 🎉</option>
-          <option value="no">No podré asistir 😢</option>
-        </select>
-      </div>
-
-      <div class="form-group" id="alergiasGroup">
-        <label>Alergias / restricciones alimentarias</label>
-        <textarea name="alergias" placeholder="Si tienes alguna alergia o restricción, indícala aquí…"></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn">Enviar confirmación</button>
-    </form>
-
-    <div class="success-msg" id="successMsg">
-      <div class="icon">💐</div>
-      <p>¡Gracias por confirmar!<br>¡Nos vemos el 18 de septiembre!</p>
-    </div>
+    <p style="font-size:1rem; color:var(--text); margin-bottom:16px; text-align:center;">
+      Pulsa el botón para confirmar tu asistencia.<br>Se abrirá un pequeño formulario (solo 3 preguntas).
+    </p>
+    <a href="https://forms.gle/crHqXmyR2YJgaBw39" target="_blank" class="google-form-btn">
+      📝 Rellenar confirmación
+    </a>
   </div>
 </div>
 
@@ -333,16 +283,6 @@ function showForm() {
   document.getElementById('formSection').classList.add('active');
   document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
 }
-
-document.getElementById('asistenciaSelect').addEventListener('change', function() {
-  document.getElementById('alergiasGroup').style.display = this.value === 'no' ? 'none' : 'block';
-});
-
-if (new URLSearchParams(window.location.search).has('sent')) {
-  document.getElementById('formSection').classList.add('active');
-  document.getElementById('successMsg').classList.add('active');
-  document.querySelector('.cta').style.display = 'none';
-}
 </script>
 </body>
-</html>   
+</html>    
