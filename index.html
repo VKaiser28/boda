@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael & Valentina – Boda</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8D5B0;
+  --green: #8FA88B;
+  --green-dark: #6B8F68;
+  --lilac: #C3A6D9;
+  --lilac-light: #E2D4EE;
+  --cream: #FDF9F3;
+  --text: #3D3535;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+.card {
+  position: relative;
+  max-width: 480px;
+  width: 100%;
+  background: linear-gradient(170deg, #fff 0%, var(--cream) 40%, #f5f0e8 100%);
+  border-radius: 18px;
+  padding: 50px 30px 40px;
+  box-shadow: 0 10px 60px rgba(201,169,110,0.18), 0 2px 20px rgba(195,166,217,0.12);
+  overflow: hidden;
+  text-align: center;
+}
+.floral { position: absolute; pointer-events: none; opacity: 0.6; }
+.floral svg { display: block; }
+.fl1 { top: -12px; left: -12px; transform: rotate(-10deg); }
+.fl2 { top: 8px; right: -10px; transform: rotate(15deg) scale(0.8); }
+.fl3 { bottom: 12px; left: -14px; transform: rotate(25deg) scale(0.7); }
+.fl4 { bottom: -8px; right: 8px; transform: rotate(-20deg) scale(0.85); }
+.fl5 { top: 45%; left: -16px; transform: rotate(8deg) scale(0.55); }
+.fl6 { top: 48%; right: -14px; transform: rotate(-30deg) scale(0.6); }
+.fl7 { top: 30%; left: 50%; transform: translateX(-50%) scale(0.4) rotate(5deg); opacity: 0.35; }
+.ornament { font-size: 24px; color: var(--gold); margin-bottom: 12px; letter-spacing: 8px; }
+.names {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.3;
+  margin-bottom: 6px;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--green-dark) 50%, var(--lilac) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.amp { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.4rem; color: var(--gold); margin: 4px 0; }
+.subtitle { font-size: 1.15rem; font-style: italic; color: var(--green-dark); margin-bottom: 24px; letter-spacing: 1px; }
+.divider { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); margin: 20px auto; }
+.date-block { margin: 20px 0; }
+.date-day { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 700; color: var(--lilac); line-height: 1; }
+.date-month { font-size: 1.3rem; text-transform: uppercase; letter-spacing: 4px; color: var(--green-dark); margin-top: 4px; }
+.date-year { font-size: 1.1rem; color: var(--gold); letter-spacing: 2px; }
+.date-hour { font-size: 1.1rem; color: var(--green-dark); margin-top: 6px; letter-spacing: 1px; }
+.venue {
+  margin: 18px 0; padding: 16px;
+  border: 1px dashed var(--gold-light); border-radius: 10px;
+  font-size: 1.05rem; color: var(--text);
+  line-height: 1.7;
+}
+.venue a { color: var(--green-dark); text-decoration: none; font-style: normal; letter-spacing: 1px; }
+.dresscode {
+  margin: 18px 0; padding: 18px 20px;
+  background: linear-gradient(135deg, var(--lilac-light) 0%, var(--cream) 100%);
+  border: 1px solid var(--lilac);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.6;
+}
+.dresscode .dc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: var(--green-dark);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.countdown { display: flex; justify-content: center; gap: 14px; margin: 24px 0 10px; }
+.countdown .unit {
+  background: linear-gradient(135deg, var(--lilac-light), var(--cream));
+  border: 1px solid var(--lilac); border-radius: 10px;
+  padding: 10px 14px; min-width: 60px;
+}
+.countdown .num { font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700; color: var(--green-dark); }
+.countdown .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-top: 2px; }
+.cta {
+  margin-top: 28px; padding: 14px 32px;
+  background: linear-gradient(135deg, var(--gold), var(--green-dark));
+  color: #fff; border: none; border-radius: 30px;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+  letter-spacing: 2px; cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+  box-shadow: 0 4px 18px rgba(201,169,110,0.35);
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(201,169,110,0.5); }
+.form-section { display: none; margin-top: 30px; text-align: left; }
+.form-section.active { display: block; animation: fadeUp 0.6s ease both; }
+.form-title {
+  font-family: 'Playfair Display', serif; font-size: 1.3rem;
+  color: var(--green-dark); margin-bottom: 18px; text-align: center;
+}
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block; font-size: 0.95rem; color: var(--gold);
+  margin-bottom: 5px; letter-spacing: 1px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 14px;
+  border: 1px solid var(--lilac-light); border-radius: 10px;
+  font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+  background: #fff; color: var(--text);
+  transition: border-color .2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--lilac);
+  box-shadow: 0 0 0 3px rgba(195,166,217,0.15);
+}
+.form-group textarea { resize: vertical; min-height: 70px; }
+.submit-btn {
+  width: 100%; padding: 14px;
+  background: linear-gradient(135deg, var(--lilac), var(--green-dark));
+  color: #fff; border: none; border-radius: 30px;
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+  letter-spacing: 2px; cursor: pointer; margin-top: 8px;
+  transition: transform .2s, box-shadow .2s;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(195,166,217,0.4); }
+.success-msg {
+  display: none; text-align: center; margin-top: 24px;
+  padding: 24px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--lilac-light), var(--cream));
+  border: 1px solid var(--lilac);
+}
+.success-msg.active { display: block; animation: fadeUp 0.5s ease both; }
+.success-msg .icon { font-size: 2.5rem; margin-bottom: 10px; }
+.success-msg p { font-size: 1.1rem; color: var(--green-dark); }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.card > * { animation: fadeUp 0.8s ease both; }
+.card > *:nth-child(2){animation-delay:.1s}
+.card > *:nth-child(3){animation-delay:.2s}
+.card > *:nth-child(4){animation-delay:.3s}
+.card > *:nth-child(5){animation-delay:.35s}
+.card > *:nth-child(6){animation-delay:.4s}
+.card > *:nth-child(7){animation-delay:.5s}
+.card > *:nth-child(8){animation-delay:.6s}
+.card > *:nth-child(9){animation-delay:.65s}
+.card > *:nth-child(10){animation-delay:.7s}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div class="floral fl1">
+    <svg width="70" height="70" viewBox="0 0 70 70" fill="none">
+      <path d="M35 10 C38 20, 42 28, 35 35 C28 28, 32 20, 35 10Z" fill="#C3A6D9" opacity="0.5"/>
+      <path d="M35 60 C38 50, 42 42, 35 35 C28 42, 32 50, 35 60Z" fill="#C3A6D9" opacity="0.5"/>
+      <path d="M10 35 C20 32, 28 28, 35 35 C28 42, 20 38, 10 35Z" fill="#C3A6D9" opacity="0.45"/>
+      <path d="M60 35 C50 32, 42 28, 35 35 C42 42, 50 38, 60 35Z" fill="#C3A6D9" opacity="0.45"/>
+      <path d="M18 18 C25 22, 30 28, 35 35 C28 30, 22 25, 18 18Z" fill="#E2D4EE" opacity="0.4"/>
+      <path d="M52 52 C45 48, 40 42, 35 35 C42 40, 48 45, 52 52Z" fill="#E2D4EE" opacity="0.4"/>
+      <path d="M52 18 C45 22, 40 28, 35 35 C42 30, 48 25, 52 18Z" fill="#E2D4EE" opacity="0.4"/>
+      <path d="M18 52 C25 48, 30 42, 35 35 C28 40, 22 45, 18 52Z" fill="#E2D4EE" opacity="0.4"/>
+      <circle cx="35" cy="35" r="4" fill="#C9A96E" opacity="0.7"/>
+      <path d="M35 35 C30 45, 25 55, 22 65" stroke="#8FA88B" stroke-width="1" fill="none" opacity="0.4"/>
+      <path d="M22 65 C20 60, 18 58, 15 56" stroke="#8FA88B" stroke-width="0.8" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="floral fl2">
+    <svg width="55" height="55" viewBox="0 0 55 55" fill="none">
+      <path d="M27.5 5 C30 15, 33 22, 27.5 27.5 C22 22, 25 15, 27.5 5Z" fill="#C3A6D9" opacity="0.45"/>
+      <path d="M27.5 50 C30 40, 33 33, 27.5 27.5 C22 33, 25 40, 27.5 50Z" fill="#C3A6D9" opacity="0.45"/>
+      <path d="M5 27.5 C15 25, 22 22, 27.5 27.5 C22 33, 15 30, 5 27.5Z" fill="#C3A6D9" opacity="0.4"/>
+      <path d="M50 27.5 C40 25, 33 22, 27.5 27.5 C33 33, 40 30, 50 27.5Z" fill="#C3A6D9" opacity="0.4"/>
+      <circle cx="27.5" cy="27.5" r="3.5" fill="#C9A96E" opacity="0.6"/>
+      <path d="M27.5 27.5 C32 35, 36 42, 40 50" stroke="#8FA88B" stroke-width="0.8" fill="none" opacity="0.35"/>
+    </svg>
+  </div>
+  <div class="floral fl3">
+    <svg width="50" height="50" viewBox="0 0 50 50" fill="none">
+      <path d="M25 3 C28 12, 30 18, 25 25 C20 18, 22 12, 25 3Z" fill="#E2D4EE" opacity="0.5"/>
+      <path d="M25 47 C28 38, 30 32, 25 25 C20 32, 22 38, 25 47Z" fill="#E2D4EE" opacity="0.5"/>
+      <path d="M3 25 C12 23, 18 20, 25 25 C18 30, 12 27, 3 25Z" fill="#C3A6D9" opacity="0.35"/>
+      <path d="M47 25 C38 23, 32 20, 25 25 C32 30, 38 27, 47 25Z" fill="#C3A6D9" opacity="0.35"/>
+      <circle cx="25" cy="25" r="3" fill="#C9A96E" opacity="0.55"/>
+      <path d="M25 25 C20 33, 16 40, 14 47" stroke="#8FA88B" stroke-width="0.7" fill="none" opacity="0.3"/>
+      <path d="M14 47 C12 44, 10 42, 8 41" stroke="#8FA88B" stroke-width="0.6" fill="none" opacity="0.25"/>
+    </svg>
+  </div>
+  <div class="floral fl4">
+    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+      <path d="M30 8 C33 18, 36 25, 30 30 C24 25, 27 18, 30 8Z" fill="#C3A6D9" opacity="0.4"/>
+      <path d="M30 52 C33 42, 36 35, 30 30 C24 35, 27 42, 30 52Z" fill="#C3A6D9" opacity="0.4"/>
+      <path d="M8 30 C18 28, 25 25, 30 30 C25 35, 18 32, 8 30Z" fill="#E2D4EE" opacity="0.45"/>
+      <path d="M52 30 C42 28, 35 25, 30 30 C35 35, 42 32, 52 30Z" fill="#E2D4EE" opacity="0.45"/>
+      <path d="M15 15 C22 19, 26 24, 30 30 C24 26, 19 22, 15 15Z" fill="#C3A6D9" opacity="0.3"/>
+      <path d="M45 45 C38 41, 34 36, 30 30 C36 34, 41 38, 45 45Z" fill="#C3A6D9" opacity="0.3"/>
+      <circle cx="30" cy="30" r="3.5" fill="#C9A96E" opacity="0.6"/>
+      <path d="M30 30 C25 40, 20 48, 17 55" stroke="#8FA88B" stroke-width="0.8" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="floral fl5">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+      <path d="M20 2 C22 10, 24 15, 20 20 C16 15, 18 10, 20 2Z" fill="#E2D4EE" opacity="0.4"/>
+      <path d="M20 38 C22 30, 24 25, 20 20 C16 25, 18 30, 20 38Z" fill="#E2D4EE" opacity="0.4"/>
+      <path d="M2 20 C10 18, 15 16, 20 20 C15 24, 10 22, 2 20Z" fill="#C3A6D9" opacity="0.3"/>
+      <path d="M38 20 C30 18, 25 16, 20 20 C25 24, 30 22, 38 20Z" fill="#C3A6D9" opacity="0.3"/>
+      <circle cx="20" cy="20" r="2.5" fill="#C9A96E" opacity="0.5"/>
+    </svg>
+  </div>
+  <div class="floral fl6">
+    <svg width="45" height="45" viewBox="0 0 45 45" fill="none">
+      <path d="M22.5 3 C25 12, 27 17, 22.5 22.5 C18 17, 20 12, 22.5 3Z" fill="#C3A6D9" opacity="0.35"/>
+      <path d="M22.5 42 C25 33, 27 28, 22.5 22.5 C18 28, 20 33, 22.5 42Z" fill="#C3A6D9" opacity="0.35"/>
+      <path d="M3 22.5 C12 21, 17 19, 22.5 22.5 C17 26, 12 24, 3 22.5Z" fill="#E2D4EE" opacity="0.4"/>
+      <path d="M42 22.5 C33 21, 28 19, 22.5 22.5 C28 26, 33 24, 42 22.5Z" fill="#E2D4EE" opacity="0.4"/>
+      <circle cx="22.5" cy="22.5" r="2.5" fill="#C9A96E" opacity="0.5"/>
+      <path d="M22.5 22.5 C27 30, 31 36, 34 42" stroke="#8FA88B" stroke-width="0.7" fill="none" opacity="0.3"/>
+    </svg>
+  </div>
+  <div class="floral fl7">
+    <svg width="35" height="35" viewBox="0 0 35 35" fill="none">
+      <path d="M17.5 2 C19 9, 21 13, 17.5 17.5 C14 13, 16 9, 17.5 2Z" fill="#E2D4EE" opacity="0.3"/>
+      <path d="M17.5 33 C19 26, 21 22, 17.5 17.5 C14 22, 16 26, 17.5 33Z" fill="#E2D4EE" opacity="0.3"/>
+      <path d="M2 17.5 C9 16, 13 15, 17.5 17.5 C13 20, 9 19, 2 17.5Z" fill="#C3A6D9" opacity="0.25"/>
+      <path d="M33 17.5 C26 16, 22 15, 17.5 17.5 C22 20, 26 19, 33 17.5Z" fill="#C3A6D9" opacity="0.25"/>
+      <circle cx="17.5" cy="17.5" r="2" fill="#C9A96E" opacity="0.4"/>
+    </svg>
+  </div>
+
+  <div class="ornament">✦ ✦ ✦</div>
+  <div class="names">Michael</div>
+  <div class="amp">&amp;</div>
+  <div class="names">Valentina</div>
+  <div class="subtitle">estáis invitados a celebrar nuestra boda</div>
+  <div class="divider"></div>
+
+  <div class="date-block">
+    <div class="date-day">18</div>
+    <div class="date-month">Septiembre</div>
+    <div class="date-year">2027</div>
+    <div class="date-hour">🕐 12:30 h</div>
+  </div>
+
+  <div class="venue">
+    <strong>📍 Ayuntamiento de San Fernando de Henares</strong><br>
+    Plaza de España, s/n · 28830 San Fernando de Henares (Madrid)<br><br>
+    <a href="https://www.google.com/maps/dir/?api=1&destination=40.42497,-3.53490" target="_blank">🗺️ Ver en el mapa</a>
+  </div>
+
+  <div class="dresscode">
+    <div class="dc-title">👗 Código de vestimenta</div>
+    <p>Podéis vestir el color que prefiráis.<br>
+    <strong>Solo evitamos:</strong> negro, rojo y blanco.</p>
+  </div>
+
+  <div class="countdown" id="countdown">
+    <div class="unit"><div class="num" id="d">--</div><div class="label">Días</div></div>
+    <div class="unit"><div class="num" id="h">--</div><div class="label">Horas</div></div>
+    <div class="unit"><div class="num" id="m">--</div><div class="label">Min</div></div>
+    <div class="unit"><div class="num" id="s">--</div><div class="label">Seg</div></div>
+  </div>
+
+  <button class="cta" onclick="showForm()">Confirmar asistencia</button>
+
+  <div class="form-section" id="formSection">
+    <div class="form-title">🌿 Confirmación</div>
+    <form name="rsvp" method="POST"
+      action="https://formsubmit.co/maikel3897@gmail.com">
+      <input type="hidden" name="_subject" value="Boda Michael & Valentina – Confirmación">
+      <input type="hidden" name="_next" value="https://TU-USUARIO.github.io/boda/?sent=1">
+      <input type="hidden" name="form-name" value="rsvp">
+      <p style="display:none"><label>bot-field:<input name="bot-field"></label></p>
+
+      <div class="form-group">
+        <label>Nombre completo</label>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label>¿Asistirás?</label>
+        <select name="asistencia" id="asistenciaSelect" required>
+          <option value="" disabled selected>Selecciona…</option>
+          <option value="sí">Sí, asistiré 🎉</option>
+          <option value="no">No podré asistir 😢</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="alergiasGroup">
+        <label>Alergias / restricciones alimentarias</label>
+        <textarea name="alergias" placeholder="Si tienes alguna alergia o restricción, indícala aquí…"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Enviar confirmación</button>
+    </form>
+
+    <div class="success-msg" id="successMsg">
+      <div class="icon">💐</div>
+      <p>¡Gracias por confirmar!<br>¡Nos vemos el 18 de septiembre!</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const boda = new Date('2027-09-18T12:30:00');
+function tick() {
+  const now = new Date();
+  let diff = boda - now;
+  if (diff < 0) diff = 0;
+  document.getElementById('d').textContent = Math.floor(diff / 864e5);
+  document.getElementById('h').textContent = Math.floor((diff % 864e5) / 36e5);
+  document.getElementById('m').textContent = Math.floor((diff % 36e5) / 6e4);
+  document.getElementById('s').textContent = Math.floor((diff % 6e4) / 1e3);
+}
+tick(); setInterval(tick, 1000);
+
+function showForm() {
+  document.getElementById('formSection').classList.add('active');
+  document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+document.getElementById('asistenciaSelect').addEventListener('change', function() {
+  document.getElementById('alergiasGroup').style.display = this.value === 'no' ? 'none' : 'block';
+});
+
+if (new URLSearchParams(window.location.search).has('sent')) {
+  document.getElementById('formSection').classList.add('active');
+  document.getElementById('successMsg').classList.add('active');
+  document.querySelector('.cta').style.display = 'none';
+}
+</script>
+</body>
+</html>   
